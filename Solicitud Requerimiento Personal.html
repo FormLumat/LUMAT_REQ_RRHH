@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMAT SAC - Requerimiento de Personal (GRC-PR-001_F44)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a192f',
+                            900: '#0f2547',
+                            800: '#163563',
+                            700: '#1e4680',
+                        },
+                        electric: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para impresión (sin hojas en blanco) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                min-height: 0 !important;
+                display: block !important;
+            }
+            /* Oculta por completo el resto de la página para que no ocupe hojas en blanco */
+            header,
+            main,
+            footer,
+            #toast-container,
+            .no-print {
+                display: none !important;
+            }
+            /* Muestra únicamente el modal de resumen desde la parte superior */
+            #summary-modal {
+                position: static !important;
+                display: block !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                backdrop-filter: none !important;
+            }
+            #summary-modal > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            #printable-area {
+                position: static !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Animaciones suaves */
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Canvas de firmas digitales */
+        .signature-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Corporativo -->
+    <header class="bg-navy-950 text-white shadow-lg sticky top-0 z-30 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-3">
+                <!-- Logo y Título -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-400 to-electric-600 flex items-center justify-center shadow-md shadow-electric-500/20 flex-shrink-0">
+                        <span class="font-extrabold text-xl tracking-tight text-white">L</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold tracking-wider text-electric-400 text-xs uppercase">LUMAT SAC</span>
+                            <span class="text-slate-500 text-xs">•</span>
+                            <span class="text-slate-300 text-xs">Recursos Humanos</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">Solicitud de Requerimiento de Personal</h1>
+                    </div>
+                </div>
+                <div class="text-left sm:text-right text-[11px] text-slate-300 bg-navy-900/80 border border-navy-700/60 px-3 py-1.5 rounded-xl">
+                    <p class="font-mono font-semibold text-electric-400">GRC-PR-001_F44</p>
+                    <p>Versión: 0 • Documento Controlado</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- FORMULARIO -->
+        <section id="view-form" class="fade-in">
+            <!-- Barra de Metadatos (Código Autogenerado y Fecha) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Código de Solicitud</p>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="req-code-display" class="font-mono font-bold text-navy-900 text-base sm:text-lg bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">REQ-2026-0000</span>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block w-px h-10 bg-slate-200"></div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Fecha de Emisión</p>
+                        <p id="req-date-display" class="font-semibold text-slate-700 text-sm sm:text-base mt-1 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-4 h-4 text-electric-500"></i>
+                            <span>Cargando...</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500 bg-sky-50 border border-sky-100 px-3 py-2 rounded-xl">
+                    <i data-lucide="info" class="w-4 h-4 text-electric-600 flex-shrink-0"></i>
+                    <span>Los campos marcados con <span class="text-rose-500 font-bold">*</span> son obligatorios.</span>
+                </div>
+            </div>
+
+            <form id="personnel-form" novalidate class="space-y-6">
+
+                <!-- SECCIÓN 1: Datos del Solicitante -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50/80 border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold text-sm">1</div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-navy-950">Datos del Solicitante</h2>
+                            <p class="text-xs text-slate-500">Información de la persona y área que origina el requerimiento.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Nombre Completo -->
+                        <div class="lg:col-span-2">
+                            <label for="sol_nombre" class="block text-sm font-medium text-slate-700 mb-1.5">Nombre completo <span class="text-rose-500">*</span></label>
+                            <input type="text" id="sol_nombre" name="sol_nombre" required placeholder="Ej. Carlos Eduardo Mendoza Quispe"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Cargo -->
+                        <div>
+                            <label for="sol_cargo" class="block text-sm font-medium text-slate-700 mb-1.5">Cargo <span class="text-rose-500">*</span></label>
+                            <select id="sol_cargo" name="sol_cargo" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar cargo...</option>
+                                <option value="Gerencia General">Gerencia General</option>
+                                <option value="Jefe de Administración">Jefe de Administración</option>
+                                <option value="Jefe de Proyectos">Jefe de Proyectos</option>
+                                <option value="Jefe de Contabilidad">Jefe de Contabilidad</option>
+                                <option value="Jefe de Logística">Jefe de Logística</option>
+                                <option value="Jefe SSOMA">Jefe SSOMA</option>
+                                <option value="Coordinador de RRHH">Coordinador de RRHH</option>
+                                <option value="Coordinador SIG">Coordinador SIG</option>
+                                <option value="Especialista de TI">Especialista de TI</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Área / Departamento -->
+                        <div>
+                            <label for="sol_area" class="block text-sm font-medium text-slate-700 mb-1.5">Área / Departamento <span class="text-rose-500">*</span></label>
+                            <select id="sol_area" name="sol_area" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar área / departamento...</option>
+                                <option value="Proyectos">Proyectos</option>
+                                <option value="Logística">Logística</option>
+                                <option value="SSOMA">SSOMA</option>
+                                <option value="RRHH">RRHH</option>
+                                <option value="SIG">SIG</option>
+                                <option value="Sistemas">Sistemas</option>
+                                <option value="Contabilidad">Contabilidad</option>
+                                <option value="Administración">Administración</option>
+                                <option value="Gerencia">Gerencia</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Correo electrónico -->
+                        <div>
+                            <label for="sol_correo" class="block text-sm font-medium text-slate-700 mb-1.5">Correo electrónico corporativo <span class="text-rose-500">*</span></label>
+                            <input type="email" id="sol_correo" name="sol_correo" required placeholder="usuario@lumatsac.com.pe"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Teléfono / Anexo -->
+                        <div>
+                            <label for="sol_telefono" class="block text-sm font-medium text-slate-700 mb-1.5">Teléfono / Anexo <span class="text-rose-500">*</span></label>
+                            <input type="tel" id="sol_telefono" name="sol_telefono" required placeholder="Ej. 987 654 321 / Anexo 104"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Jefe inmediato -->
+                        <div class="md:col-span-2 lg:col-span-3">
+                            <label for="sol_jefe" class="block text-sm font-medium text-slate-700 mb-1.5">Jefe inmediato / Gerencia responsable <span class="text-rose-500">*</span></label>
+                            <input type="text" id="sol_jefe" name="sol_jefe" required placeholder="Ej. María Fernanda Torres (Gerente de Operaciones)"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: Datos del Puesto Solicitado -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50/80 border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold text-sm">2</div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-navy-950">Datos del Puesto Solicitado</h2>
+                            <p class="text-xs text-slate-500">Condiciones laborales, ubicación, modalidad y características de la vacante.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Nombre del puesto -->
+                        <div class="lg:col-span-2">
+                            <label for="pue_nombre" class="block text-sm font-medium text-slate-700 mb-1.5">Nombre del puesto <span class="text-rose-500">*</span></label>
+                            <select id="pue_nombre" name="pue_nombre" required onchange="toggleCustomPositionField()"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar puesto...</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+
+                            <!-- Campo condicional para agregar nuevo puesto -->
+                            <div id="custom-position-container" class="hidden mt-3 bg-sky-50/80 border border-sky-200 rounded-xl p-3.5 fade-in">
+                                <label for="pue_nombre_nuevo" class="block text-xs font-semibold text-navy-900 uppercase tracking-wide mb-1.5">
+                                    Especificar nuevo puesto <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="pue_nombre_nuevo" name="pue_nombre_nuevo" placeholder="Ej. Ingeniero de Costos y Presupuestos"
+                                        class="flex-1 rounded-xl border border-sky-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                    <button type="button" onclick="saveCustomPositionManually()" class="px-3.5 py-2 bg-electric-600 hover:bg-electric-500 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 flex-shrink-0">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                        <span>Guardar en la lista</span>
+                                    </button>
+                                </div>
+                                <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                                <p class="text-[11px] text-slate-500 mt-1.5">También se agregará automáticamente a la lista para futuras solicitudes al registrar el formulario.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tipo de vacante -->
+                        <div>
+                            <label for="pue_tipo_vacante" class="block text-sm font-medium text-slate-700 mb-1.5">Tipo de vacante <span class="text-rose-500">*</span></label>
+                            <select id="pue_tipo_vacante" name="pue_tipo_vacante" required onchange="updateProfilePdfSectionUI()"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar tipo...</option>
+                                <option value="Puesto Existente">Puesto Existente</option>
+                                <option value="Nuevo Puesto">Nuevo Puesto</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Área / Sede / Proyecto / Servicio -->
+                        <div class="lg:col-span-2">
+                            <label for="pue_sede" class="block text-sm font-medium text-slate-700 mb-1.5">Área / Sede / Proyecto / Servicio <span class="text-rose-500">*</span></label>
+                            <input type="text" id="pue_sede" name="pue_sede" required placeholder="Ej. Oficina Central / Proyecto Lima Norte / Obra Callao"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Modalidad de incorporación -->
+                        <div>
+                            <label for="pue_modalidad_incorporacion" class="block text-sm font-medium text-slate-700 mb-1.5">Modalidad de incorporación <span class="text-rose-500">*</span></label>
+                            <select id="pue_modalidad_incorporacion" name="pue_modalidad_incorporacion" required onchange="toggleReplacementFields()"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar modalidad...</option>
+                                <option value="Fijo / Permanente">Fijo / Permanente</option>
+                                <option value="Reemplazo">Reemplazo</option>
+                                <option value="Temporal / Proyectos">Temporal / Proyectos</option>
+                                <option value="Prácticas (Pre ó Pro)">Prácticas (Pre ó Pro)</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Campos condicionales si es REEMPLAZO -->
+                        <div id="replacement-fields" class="hidden md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-5 bg-amber-50/70 border border-amber-200 rounded-xl p-4 fade-in">
+                            <div class="md:col-span-2 flex items-center gap-2 text-amber-800 text-xs font-semibold uppercase tracking-wide">
+                                <i data-lucide="user-minus" class="w-4 h-4"></i>
+                                <span>Información de Reemplazo</span>
+                            </div>
+                            <div>
+                                <label for="pue_reemplazo_nombre" class="block text-sm font-medium text-slate-700 mb-1.5">Nombre de la persona a reemplazar <span class="text-rose-500">*</span></label>
+                                <input type="text" id="pue_reemplazo_nombre" name="pue_reemplazo_nombre" placeholder="Ej. Luis Alberto Gómez"
+                                    class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/40 focus:border-amber-500 transition-colors">
+                                <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                            </div>
+                            <div>
+                                <label for="pue_reemplazo_motivo" class="block text-sm font-medium text-slate-700 mb-1.5">Motivo del reemplazo <span class="text-rose-500">*</span></label>
+                                <select id="pue_reemplazo_motivo" name="pue_reemplazo_motivo"
+                                    class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400/40 focus:border-amber-500 transition-colors">
+                                    <option value="">Seleccionar motivo...</option>
+                                    <option value="Renuncia voluntaria">Renuncia voluntaria</option>
+                                    <option value="Promoción / Traslado interno">Promoción / Traslado interno</option>
+                                    <option value="Término de contrato">Término de contrato</option>
+                                    <option value="Licencia / Descanso médico">Licencia / Descanso médico / Maternidad</option>
+                                    <option value="Desvinculación">Desvinculación</option>
+                                </select>
+                                <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                            </div>
+                        </div>
+
+                        <!-- Número de vacantes -->
+                        <div>
+                            <label for="pue_cantidad" class="block text-sm font-medium text-slate-700 mb-1.5">Número de vacantes <span class="text-rose-500">*</span></label>
+                            <input type="number" id="pue_cantidad" name="pue_cantidad" min="1" max="50" value="1" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Fecha tentativa de ingreso -->
+                        <div>
+                            <label for="pue_fecha_ingreso" class="block text-sm font-medium text-slate-700 mb-1.5">Fecha tentativa de ingreso <span class="text-rose-500">*</span></label>
+                            <input type="date" id="pue_fecha_ingreso" name="pue_fecha_ingreso" required onchange="checkPriorityDeadline()"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Tipo de contrato -->
+                        <div>
+                            <label for="pue_contrato" class="block text-sm font-medium text-slate-700 mb-1.5">Tipo de contrato <span class="text-rose-500">*</span></label>
+                            <select id="pue_contrato" name="pue_contrato" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar contrato...</option>
+                                <option value="Plazo fijo">Plazo fijo (Sujeto a modalidad)</option>
+                                <option value="Indeterminado">Indeterminado</option>
+                                <option value="Locación de servicios">Locación de servicios (RxH)</option>
+                                <option value="Convenio de prácticas">Convenio de prácticas</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Modalidad -->
+                        <div>
+                            <label for="pue_modalidad" class="block text-sm font-medium text-slate-700 mb-1.5">Modalidad de trabajo <span class="text-rose-500">*</span></label>
+                            <select id="pue_modalidad" name="pue_modalidad" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar modalidad...</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Híbrido">Híbrido</option>
+                                <option value="Remoto">Remoto</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Horario de trabajo -->
+                        <div>
+                            <label for="pue_horario" class="block text-sm font-medium text-slate-700 mb-1.5">Horario de trabajo <span class="text-rose-500">*</span></label>
+                            <input type="text" id="pue_horario" name="pue_horario" required placeholder="Ej. L-V 8:00 am - 5:30 pm / Sáb 8:00 am - 12:30 pm"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Rango salarial estimado -->
+                        <div>
+                            <label for="pue_salario" class="block text-sm font-medium text-slate-700 mb-1.5">Rango salarial estimado (S/.) <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-2.5 text-sm font-semibold text-slate-500">S/.</span>
+                                <input type="text" id="pue_salario" name="pue_salario" required placeholder="Ej. 2,500 - 3,200"
+                                    class="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                            </div>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: Perfil y Requisitos del Puesto -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50/80 border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold text-sm">3</div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-navy-950">Perfil y Requisitos del Puesto</h2>
+                            <p class="text-xs text-slate-500">Adjunte el documento oficial del perfil de puesto en formato PDF.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <div id="profile-pdf-section" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <label for="per_pdf_input" id="profile-pdf-label" class="text-sm font-semibold text-navy-950">
+                                    Adjuntar Perfil de Puesto (Formato PDF). <span class="text-rose-500">*</span>
+                                </label>
+                                <span id="profile-pdf-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300 self-start sm:self-auto">
+                                    <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                                    <span>Nuevo Puesto</span>
+                                </span>
+                            </div>
+                            <ul id="profile-pdf-help" class="text-xs text-slate-600 mb-4 space-y-1.5 list-disc list-inside bg-white/80 border border-slate-200/80 rounded-xl p-3">
+                                <li>En caso el puesto solicitado es un <strong>puesto existente</strong>, se deberá adjuntar o cargar el perfil de puesto existente en formato <strong>PDF</strong>.</li>
+                                <li>En caso el puesto solicitado es un <strong>puesto nuevo</strong>, se deberá adjuntar o cargar el <strong>nuevo perfil de puesto</strong> en formato <strong>PDF</strong>.</li>
+                            </ul>
+
+                            <!-- Zona Drag & Drop -->
+                            <div id="pdf-dropzone"
+                                onclick="document.getElementById('per_pdf_input').click()"
+                                class="border-2 border-dashed border-slate-300 hover:border-electric-500 bg-white rounded-xl p-6 text-center cursor-pointer transition-all">
+                                <input type="file" id="per_pdf_input" accept="application/pdf,.pdf" class="hidden" onchange="handlePdfFileSelect(event)">
+                                <div class="w-12 h-12 rounded-full bg-sky-50 text-electric-600 flex items-center justify-center mx-auto mb-3">
+                                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                                </div>
+                                <p class="text-sm font-medium text-slate-700">
+                                    Haga clic para seleccionar o arrastre y suelte el archivo <span class="text-electric-600 font-semibold">.PDF</span>
+                                </p>
+                                <p class="text-xs text-slate-400 mt-1">Tamaño máximo permitido: 15 MB • Solo formato PDF</p>
+                            </div>
+
+                            <!-- Vista previa de archivo cargado -->
+                            <div id="pdf-file-preview" class="hidden mt-3 bg-white border border-emerald-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 fade-in">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0 border border-rose-100">
+                                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p id="pdf-file-name" class="text-sm font-semibold text-slate-800 truncate">perfil.pdf</p>
+                                        <p id="pdf-file-size" class="text-xs text-slate-500">0 KB • PDF válido</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <button type="button" onclick="previewPdfFile()" class="px-3 py-1.5 text-xs font-medium text-electric-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg transition-colors flex items-center gap-1.5">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        <span>Previsualizar</span>
+                                    </button>
+                                    <button type="button" onclick="removePdfFile()" class="px-3 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors flex items-center gap-1.5">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        <span>Quitar</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p id="pdf-error-msg" class="hidden text-xs text-rose-500 mt-2 flex items-center gap-1"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: Justificación y Prioridad -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50/80 border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold text-sm">4</div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-navy-950">Justificación y Prioridad</h2>
+                            <p class="text-xs text-slate-500">Sustento del requerimiento, nivel de prioridad y comentarios adicionales.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Motivo o justificación detallada -->
+                        <div class="md:col-span-2">
+                            <label for="jus_motivo" class="block text-sm font-medium text-slate-700 mb-1.5">Motivo o justificación detallada de la solicitud <span class="text-rose-500">*</span></label>
+                            <textarea id="jus_motivo" name="jus_motivo" rows="3" required placeholder="Explique el impacto operativo o comercial que sustenta la contratación..."
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors resize-y"></textarea>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Nivel de prioridad -->
+                        <div>
+                            <label for="jus_prioridad" class="block text-sm font-medium text-slate-700 mb-1.5">Nivel de prioridad <span class="text-rose-500">*</span></label>
+                            <select id="jus_prioridad" name="jus_prioridad" required onchange="checkPriorityDeadline()"
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                                <option value="">Seleccionar prioridad...</option>
+                                <option value="Baja">Baja (Plazo estándar +30 días)</option>
+                                <option value="Media">Media (15 - 30 días)</option>
+                                <option value="Alta">Alta (7 - 15 días)</option>
+                                <option value="Urgente">Urgente (Menos de 7 días)</option>
+                            </select>
+                            <p class="error-msg hidden text-xs text-rose-500 mt-1 flex items-center gap-1"></p>
+                        </div>
+
+                        <!-- Comentarios adicionales -->
+                        <div>
+                            <label for="jus_comentarios" class="block text-sm font-medium text-slate-700 mb-1.5">Comentarios adicionales <span class="text-xs font-normal text-slate-400">(Opcional)</span></label>
+                            <input type="text" id="jus_comentarios" name="jus_comentarios" placeholder="Equipos requeridos, EPP, licencias, etc."
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-colors">
+                        </div>
+
+                        <!-- Alerta dinámica de validación de plazo según prioridad -->
+                        <div id="priority-deadline-alert" class="hidden md:col-span-2 rounded-xl p-3.5 text-xs flex items-start gap-2.5 border fade-in">
+                            <i id="priority-deadline-icon" data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                            <div id="priority-deadline-text" class="leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 5: Firmas (Manuscrita en digital) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50/80 border-b border-slate-200 px-5 sm:px-6 py-4 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold text-sm">5</div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-navy-950">Firmas</h2>
+                            <p class="text-xs text-slate-500">Dibuje la firma manuscrita digital usando el mouse o la pantalla táctil.</p>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Firma SOLICITANTE -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-sm font-bold text-navy-950 tracking-wide">SOLICITANTE</label>
+                                <span id="sig-status-solicitante" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">Pendiente</span>
+                            </div>
+                            <div class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/50 overflow-hidden hover:border-electric-500 transition-colors">
+                                <canvas id="sig-canvas-solicitante" class="signature-canvas w-full h-40 block bg-white"></canvas>
+                                <div class="pointer-events-none absolute inset-x-8 bottom-6 border-b border-slate-300"></div>
+                                <span id="sig-placeholder-solicitante" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-slate-400">
+                                    Firme aquí con el mouse o dedo
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-end mt-2">
+                                <button type="button" onclick="clearSignature('solicitante')" class="px-3 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors flex items-center gap-1.5">
+                                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                    <span>Limpiar firma</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Firma V°B° RECURSOS HUMANOS -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-sm font-bold text-navy-950 tracking-wide">V°B° RECURSOS HUMANOS</label>
+                                <span id="sig-status-rrhh" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">Pendiente</span>
+                            </div>
+                            <div class="relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/50 overflow-hidden hover:border-electric-500 transition-colors">
+                                <canvas id="sig-canvas-rrhh" class="signature-canvas w-full h-40 block bg-white"></canvas>
+                                <div class="pointer-events-none absolute inset-x-8 bottom-6 border-b border-slate-300"></div>
+                                <span id="sig-placeholder-rrhh" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-slate-400">
+                                    Firme aquí con el mouse o dedo
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-end mt-2">
+                                <button type="button" onclick="clearSignature('rrhh')" class="px-3 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors flex items-center gap-1.5">
+                                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                    <span>Limpiar firma</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-2">
+                    <button type="button" onclick="resetForm()" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Limpiar Formulario</span>
+                    </button>
+                    <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-navy-900 to-electric-600 hover:from-navy-800 hover:to-electric-500 text-white font-semibold text-sm shadow-md shadow-navy-900/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Registrar</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE RESUMEN / CONFIRMACIÓN -->
+    <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden my-8 fade-in flex flex-col max-h-[90vh]">
+            <!-- Header del Modal -->
+            <div class="bg-navy-950 text-white px-6 py-4 flex items-center justify-between no-print">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg">Solicitud Registrada Exitosamente</h3>
+                        <p class="text-xs text-slate-300">Resumen oficial del requerimiento de personal</p>
+                    </div>
+                </div>
+                <button onclick="closeSummaryModal()" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Contenido Imprimible (Documento Controlado) -->
+            <div id="printable-area" class="p-6 overflow-y-auto flex-1 space-y-4 text-sm">
+                <!-- Se inyecta dinámicamente -->
+            </div>
+
+            <!-- Recordatorio breve de pasos + Footer con Acciones -->
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-3.5 space-y-3 no-print">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl px-3 py-2">
+                    <i data-lucide="info" class="w-4 h-4 text-electric-600 flex-shrink-0"></i>
+                    <span><strong>Pasos para envío:</strong> 1. Descargar perfil PDF &rarr; 2. Descargar Requerimiento Personal PDF &rarr; 3. Clic en Enviar &rarr; 4. Adjuntar en Outlook</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-download-pdf" onclick="printSummary()" class="px-3.5 py-2 bg-navy-900 hover:bg-navy-800 text-white rounded-xl text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>Imprimir / PDF</span>
+                        </button>
+                        <button id="btn-download-attached-pdf" onclick="downloadAttachedProfilePdf()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                            <span>Descargar perfil PDF</span>
+                        </button>
+                        <button id="btn-send-outlook" onclick="sendViaOutlook()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Enviar</span>
+                        </button>
+                        <button onclick="copySummaryToClipboard()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copiar resumen</span>
+                        </button>
+                        <button onclick="downloadJSON()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>JSON</span>
+                        </button>
+                        <button onclick="downloadTXT()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>TXT</span>
+                        </button>
+                    </div>
+                    <button onclick="startNewRequest()" class="px-4 py-2 bg-electric-600 hover:bg-electric-500 text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Nueva solicitud</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE VISTA PREVIA DE PDF -->
+    <div id="pdf-preview-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden fade-in">
+            <div class="bg-navy-950 text-white px-5 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="file-text" class="w-4 h-4 text-electric-400 flex-shrink-0"></i>
+                    <span id="pdf-preview-title" class="text-sm font-semibold truncate">Vista previa de PDF</span>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a id="pdf-preview-download" href="#" download="" class="px-3 py-1 bg-electric-600 hover:bg-electric-500 text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-1">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Descargar</span>
+                    </a>
+                    <button type="button" onclick="closePdfPreviewModal()" class="text-slate-300 hover:text-white p-1 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-slate-200 relative">
+                <iframe id="pdf-preview-frame" class="w-full h-full border-0" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Notificaciones Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 no-print"></div>
+
+    <!-- Footer Corporativo -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p>© 2026 <strong>LUMAT SAC</strong> — Todos los derechos reservados.</p>
+            <p>Aplicativo Interno para el Requerimiento de Personal • MAG</p>
+        </div>
+    </footer>
+
+    <script>
+        // Estado global de la aplicación
+        let currentCode = '';
+        let currentDate = '';
+        let lastSubmittedRequest = null;
+        let attachedPdfFile = null;
+        let attachedPdfUrl = null;
+        let isFormDirty = false;
+        const pdfBlobUrlsByCode = new Map();
+        const CUSTOM_POSITIONS_KEY = 'lumat_sac_custom_positions';
+        const MAX_PDF_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
+
+        // Estado de firmas digitales
+        const signaturePads = {
+            solicitante: { canvas: null, ctx: null, drawing: false, hasSigned: false },
+            rrhh: { canvas: null, ctx: null, drawing: false, hasSigned: false }
+        };
+
+        const DEFAULT_POSITIONS = [
+            'Jefe de Proyectos',
+            'Coordinador Post-Venta',
+            'Gestor de Proyectos',
+            'Responsable / Ingeniero / Arquitecto de Oficina Técnica',
+            'Residente de Obra',
+            'Ingeniero Eléctrico',
+            'Ingeniero Mecánico Eléctrico',
+            'Ingeniero Sanitario',
+            'Asistente de Proyectos / Obra',
+            'Jefe de Cuadrilla',
+            'Operario',
+            'Operario Eléctrico',
+            'Operario Drywall',
+            'Oficial',
+            'Oficial Eléctrico',
+            'Oficial Drywall',
+            'Peón',
+            'Jefe SSOMA',
+            'Supervisor SSOMA',
+            'Prevencionista de Riesgos',
+            'Asistente SSOMA'
+        ];
+        const ADD_NEW_POSITION_VALUE = '__OTRO_NUEVO__';
+
+        // Inicialización al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initMetadata();
+            renderPositionsSelect();
+            setupRealtimeValidation();
+            setupPdfDropzone();
+            setupUnsavedChangesWarning();
+            initSignaturePads();
+        });
+
+        // Inicializar paneles de firma manuscrita digital (mouse + táctil)
+        function initSignaturePads() {
+            ['solicitante', 'rrhh'].forEach(key => {
+                const canvas = document.getElementById(`sig-canvas-${key}`);
+                if (!canvas) return;
+
+                const pad = signaturePads[key];
+                pad.canvas = canvas;
+                pad.ctx = canvas.getContext('2d');
+
+                resizeSignatureCanvas(key);
+
+                const getPoint = (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    return {
+                        x: clientX - rect.left,
+                        y: clientY - rect.top
+                    };
+                };
+
+                const startDrawing = (e) => {
+                    e.preventDefault();
+                    pad.drawing = true;
+                    const pt = getPoint(e);
+                    pad.ctx.beginPath();
+                    pad.ctx.moveTo(pt.x, pt.y);
+                };
+
+                const draw = (e) => {
+                    if (!pad.drawing) return;
+                    e.preventDefault();
+                    const pt = getPoint(e);
+                    pad.ctx.lineTo(pt.x, pt.y);
+                    pad.ctx.stroke();
+
+                    if (!pad.hasSigned) {
+                        pad.hasSigned = true;
+                        isFormDirty = true;
+                        updateSignatureStatusUI(key, true);
+                    }
+                };
+
+                const stopDrawing = () => {
+                    if (!pad.drawing) return;
+                    pad.drawing = false;
+                    pad.ctx.closePath();
+                };
+
+                canvas.addEventListener('mousedown', startDrawing);
+                canvas.addEventListener('mousemove', draw);
+                window.addEventListener('mouseup', stopDrawing);
+
+                canvas.addEventListener('touchstart', startDrawing, { passive: false });
+                canvas.addEventListener('touchmove', draw, { passive: false });
+                canvas.addEventListener('touchend', stopDrawing);
+            });
+
+            window.addEventListener('resize', () => {
+                ['solicitante', 'rrhh'].forEach(resizeSignatureCanvas);
+            });
+        }
+
+        function resizeSignatureCanvas(key) {
+            const pad = signaturePads[key];
+            if (!pad || !pad.canvas) return;
+            const canvas = pad.canvas;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            let savedData = null;
+            if (pad.hasSigned) {
+                savedData = canvas.toDataURL('image/png');
+            }
+
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            pad.ctx.setTransform(1, 0, 0, 1, 0, 0);
+            pad.ctx.scale(dpr, dpr);
+            pad.ctx.strokeStyle = '#0f2547';
+            pad.ctx.lineWidth = 2;
+            pad.ctx.lineCap = 'round';
+            pad.ctx.lineJoin = 'round';
+
+            if (savedData) {
+                const img = new Image();
+                img.onload = () => {
+                    pad.ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                };
+                img.src = savedData;
+            }
+        }
+
+        function updateSignatureStatusUI(key, signed) {
+            const status = document.getElementById(`sig-status-${key}`);
+            const placeholder = document.getElementById(`sig-placeholder-${key}`);
+            if (signed) {
+                if (status) {
+                    status.textContent = 'Firmado';
+                    status.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                }
+                if (placeholder) placeholder.classList.add('hidden');
+            } else {
+                if (status) {
+                    status.textContent = 'Pendiente';
+                    status.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200';
+                }
+                if (placeholder) placeholder.classList.remove('hidden');
+            }
+        }
+
+        function clearSignature(key) {
+            const pad = signaturePads[key];
+            if (!pad || !pad.canvas) return;
+            pad.ctx.save();
+            pad.ctx.setTransform(1, 0, 0, 1, 0, 0);
+            pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
+            pad.ctx.restore();
+            pad.hasSigned = false;
+            updateSignatureStatusUI(key, false);
+        }
+
+        function getSignatureDataUrl(key) {
+            const pad = signaturePads[key];
+            if (!pad || !pad.canvas || !pad.hasSigned) return '';
+            return pad.canvas.toDataURL('image/png');
+        }
+
+        // Aviso de confirmación antes de cerrar o recargar si hay campos llenos
+        function setupUnsavedChangesWarning() {
+            const form = document.getElementById('personnel-form');
+            if (!form) return;
+
+            form.addEventListener('input', () => { isFormDirty = true; });
+            form.addEventListener('change', () => { isFormDirty = true; });
+
+            window.addEventListener('beforeunload', (e) => {
+                const hasText = Array.from(form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea, select'))
+                    .some(el => el.value && el.value.trim() !== '');
+                const hasSig = signaturePads.solicitante.hasSigned || signaturePads.rrhh.hasSigned;
+                if (isFormDirty && (hasText || attachedPdfFile || hasSig)) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+        }
+
+        // Calcular automáticamente y advertir si la Fecha tentativa de ingreso no coincide con la Prioridad
+        function checkPriorityDeadline() {
+            const prioritySelect = document.getElementById('jus_prioridad');
+            const dateInput = document.getElementById('pue_fecha_ingreso');
+            const alertBox = document.getElementById('priority-deadline-alert');
+            const alertIcon = document.getElementById('priority-deadline-icon');
+            const alertText = document.getElementById('priority-deadline-text');
+
+            if (!prioritySelect || !dateInput || !alertBox || !alertText) return;
+
+            const priority = prioritySelect.value;
+            const dateVal = dateInput.value;
+
+            if (!priority || !dateVal) {
+                alertBox.classList.add('hidden');
+                return;
+            }
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const [y, m, d] = dateVal.split('-').map(Number);
+            const targetDate = new Date(y, m - 1, d);
+            targetDate.setHours(0, 0, 0, 0);
+
+            const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
+
+            let expectedLabel = '';
+            let matches = true;
+
+            if (priority === 'Urgente') {
+                expectedLabel = 'menos de 7 días';
+                matches = diffDays >= 0 && diffDays < 7;
+            } else if (priority === 'Alta') {
+                expectedLabel = 'entre 7 y 15 días';
+                matches = diffDays >= 7 && diffDays <= 15;
+            } else if (priority === 'Media') {
+                expectedLabel = 'entre 15 y 30 días';
+                matches = diffDays >= 15 && diffDays <= 30;
+            } else if (priority === 'Baja') {
+                expectedLabel = 'más de 30 días';
+                matches = diffDays > 30;
+            }
+
+            if (diffDays < 0) {
+                alertBox.className = 'md:col-span-2 rounded-xl p-3.5 text-xs flex items-start gap-2.5 border bg-rose-50 border-rose-200 text-rose-800 fade-in';
+                alertIcon.setAttribute('data-lucide', 'alert-circle');
+                alertText.innerHTML = `<strong>Fecha pasada:</strong> La fecha tentativa de ingreso seleccionada ya transcurrió (${diffDays} día(s)). Por favor, verifique la fecha antes de registrar.`;
+            } else if (matches) {
+                alertBox.className = 'md:col-span-2 rounded-xl p-3.5 text-xs flex items-start gap-2.5 border bg-emerald-50 border-emerald-200 text-emerald-800 fade-in';
+                alertIcon.setAttribute('data-lucide', 'check-circle-2');
+                alertText.innerHTML = `<strong>Plazo coherente:</strong> Faltan <strong>${diffDays} día(s)</strong> para el ingreso tentativo, acorde con la prioridad <strong>${escapeHtml(priority)}</strong> (${expectedLabel}).`;
+            } else {
+                alertBox.className = 'md:col-span-2 rounded-xl p-3.5 text-xs flex items-start gap-2.5 border bg-amber-50 border-amber-200 text-amber-900 fade-in';
+                alertIcon.setAttribute('data-lucide', 'alert-triangle');
+                alertText.innerHTML = `<strong>Advertencia de plazo:</strong> Faltan <strong>${diffDays} día(s)</strong> para la fecha tentativa de ingreso, pero la prioridad <strong>${escapeHtml(priority)}</strong> corresponde a <strong>${expectedLabel}</strong>. Considere ajustar la prioridad o la fecha.`;
+            }
+
+            alertBox.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Mostrar u ocultar el input de nuevo puesto y actualizar sección de PDF
+        function toggleCustomPositionField() {
+            const select = document.getElementById('pue_nombre');
+            const container = document.getElementById('custom-position-container');
+            const customInput = document.getElementById('pue_nombre_nuevo');
+
+            if (select.value === ADD_NEW_POSITION_VALUE) {
+                container.classList.remove('hidden');
+                customInput.required = true;
+                customInput.focus();
+            } else {
+                container.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+                clearFieldError(customInput);
+            }
+            updateProfilePdfSectionUI();
+        }
+
+        // Detectar si el puesto seleccionado es nuevo o existente
+        function isNewPositionSelected() {
+            const tipoVacanteSelect = document.getElementById('pue_tipo_vacante');
+            if (tipoVacanteSelect && tipoVacanteSelect.value === 'Nuevo Puesto') return true;
+            if (tipoVacanteSelect && tipoVacanteSelect.value === 'Puesto Existente') return false;
+            const select = document.getElementById('pue_nombre');
+            if (!select || !select.value) return false;
+            if (select.value === ADD_NEW_POSITION_VALUE) return true;
+            return !DEFAULT_POSITIONS.some(p => p.toLowerCase() === select.value.toLowerCase());
+        }
+
+        // Actualizar textos y estilo de la Sección 3 según tipo de puesto
+        function updateProfilePdfSectionUI() {
+            const sectionBox = document.getElementById('profile-pdf-section');
+            const label = document.getElementById('profile-pdf-label');
+            const badge = document.getElementById('profile-pdf-badge');
+            const help = document.getElementById('profile-pdf-help');
+            if (!sectionBox || !label || !badge || !help) return;
+
+            if (isNewPositionSelected()) {
+                sectionBox.className = 'rounded-2xl border border-amber-300 bg-amber-50/50 p-4 sm:p-5 transition-colors';
+                label.innerHTML = 'Adjuntar Perfil de Puesto (Formato PDF) <span class="text-rose-500">*</span>';
+                badge.className = 'hidden';
+                badge.innerHTML = '';
+                help.innerHTML = '<li>En caso el puesto solicitado es un <strong>puesto existente</strong>, se deberá adjuntar o cargar el perfil de puesto existente en formato <strong>PDF</strong>.</li><li class="text-amber-900 font-medium">En caso el puesto solicitado es un <strong>puesto nuevo</strong>, se deberá adjuntar o cargar el <strong>nuevo perfil de puesto</strong> en formato <strong>PDF</strong>.</li>';
+            } else {
+                sectionBox.className = 'rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 transition-colors';
+                label.innerHTML = 'Adjuntar Perfil de Puesto (Formato PDF). <span class="text-rose-500">*</span>';
+                badge.className = 'hidden';
+                badge.innerHTML = '';
+                help.innerHTML = '<li class="text-navy-900 font-medium">En caso el puesto solicitado es un <strong>puesto existente</strong>, se deberá adjuntar o cargar el perfil de puesto existente en formato <strong>PDF</strong>.</li><li>En caso el puesto solicitado es un <strong>puesto nuevo</strong>, se deberá adjuntar o cargar el <strong>nuevo perfil de puesto</strong> en formato <strong>PDF</strong>.</li>';
+            }
+            lucide.createIcons();
+        }
+
+        // Configurar eventos Drag & Drop para el PDF
+        function setupPdfDropzone() {
+            const dropzone = document.getElementById('pdf-dropzone');
+            if (!dropzone) return;
+
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('border-electric-500', 'bg-sky-50/70');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('border-electric-500', 'bg-sky-50/70');
+                });
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer ? e.dataTransfer.files : null;
+                if (files && files.length > 0) {
+                    processPdfFile(files[0]);
+                }
+            });
+        }
+
+        function handlePdfFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (file) {
+                processPdfFile(file);
+            }
+        }
+
+        // Validación de extensión y tamaño máximo (15 MB)
+        function processPdfFile(file) {
+            const errorEl = document.getElementById('pdf-error-msg');
+            const input = document.getElementById('per_pdf_input');
+            const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+
+            if (!isPdf) {
+                if (input) input.value = '';
+                errorEl.innerHTML = '<i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i><span>Solo se permiten archivos en formato PDF (.pdf).</span>';
+                errorEl.classList.remove('hidden');
+                lucide.createIcons();
+                showToast('El archivo seleccionado no es un PDF válido.', 'error');
+                return;
+            }
+
+            if (file.size > MAX_PDF_SIZE_BYTES) {
+                if (input) input.value = '';
+                errorEl.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i><span>El archivo (${formatFileSize(file.size)}) supera el límite máximo permitido de 15 MB. Comprímalo e intente nuevamente.</span>`;
+                errorEl.classList.remove('hidden');
+                lucide.createIcons();
+                showToast('El PDF supera el tamaño máximo de 15 MB.', 'error');
+                return;
+            }
+
+            if (attachedPdfUrl) {
+                URL.revokeObjectURL(attachedPdfUrl);
+            }
+            attachedPdfFile = file;
+            attachedPdfUrl = URL.createObjectURL(file);
+            isFormDirty = true;
+
+            document.getElementById('pdf-file-name').textContent = file.name;
+            document.getElementById('pdf-file-size').textContent = `${formatFileSize(file.size)} • PDF válido`;
+            document.getElementById('pdf-file-preview').classList.remove('hidden');
+            document.getElementById('pdf-dropzone').classList.add('hidden');
+            errorEl.classList.add('hidden');
+            errorEl.textContent = '';
+            showToast(`Perfil "${file.name}" adjuntado correctamente.`, 'success');
+        }
+
+        // Vista previa interna de PDF en modal (evita pestañas en blanco)
+        function previewPdfFile() {
+            if (!attachedPdfFile) return;
+
+            const modal = document.getElementById('pdf-preview-modal');
+            const frame = document.getElementById('pdf-preview-frame');
+            const title = document.getElementById('pdf-preview-title');
+            const dl = document.getElementById('pdf-preview-download');
+
+            // Asegura un Blob URL con tipo MIME explícito application/pdf
+            if (attachedPdfUrl) {
+                URL.revokeObjectURL(attachedPdfUrl);
+            }
+            const pdfBlob = new Blob([attachedPdfFile], { type: 'application/pdf' });
+            attachedPdfUrl = URL.createObjectURL(pdfBlob);
+
+            title.textContent = attachedPdfFile.name;
+            dl.href = attachedPdfUrl;
+            dl.download = attachedPdfFile.name;
+            frame.src = attachedPdfUrl;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closePdfPreviewModal() {
+            const modal = document.getElementById('pdf-preview-modal');
+            const frame = document.getElementById('pdf-preview-frame');
+            frame.src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function removePdfFile() {
+            if (attachedPdfUrl) {
+                URL.revokeObjectURL(attachedPdfUrl);
+            }
+            attachedPdfFile = null;
+            attachedPdfUrl = null;
+            const input = document.getElementById('per_pdf_input');
+            if (input) input.value = '';
+            document.getElementById('pdf-file-preview').classList.add('hidden');
+            document.getElementById('pdf-dropzone').classList.remove('hidden');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return `${bytes} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        // Obtener puestos personalizados guardados en localStorage
+        function getCustomPositions() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(CUSTOM_POSITIONS_KEY));
+                return Array.isArray(stored) ? stored : [];
+            } catch {
+                return [];
+            }
+        }
+
+        // Guardar un nuevo puesto personalizado si no existe
+        function persistCustomPosition(positionName) {
+            const cleanName = positionName.trim();
+            if (!cleanName) return false;
+            const customPositions = getCustomPositions();
+            const existsInDefault = DEFAULT_POSITIONS.some(p => p.toLowerCase() === cleanName.toLowerCase());
+            const existsInCustom = customPositions.some(p => p.toLowerCase() === cleanName.toLowerCase());
+            if (!existsInDefault && !existsInCustom) {
+                customPositions.push(cleanName);
+                localStorage.setItem(CUSTOM_POSITIONS_KEY, JSON.stringify(customPositions));
+                return true;
+            }
+            return false;
+        }
+
+        // Poblar el <select> de Nombre del puesto
+        function renderPositionsSelect(selectedValue = '') {
+            const select = document.getElementById('pue_nombre');
+            if (!select) return;
+            const customPositions = getCustomPositions();
+
+            let optionsHtml = `<option value="">Seleccionar puesto...</option>`;
+            optionsHtml += `<optgroup label="Puestos de LUMAT SAC">`;
+            optionsHtml += DEFAULT_POSITIONS.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+            optionsHtml += `</optgroup>`;
+
+            if (customPositions.length > 0) {
+                optionsHtml += `<optgroup label="Puestos agregados">`;
+                optionsHtml += customPositions.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+                optionsHtml += `</optgroup>`;
+            }
+
+            optionsHtml += `<option value="${ADD_NEW_POSITION_VALUE}">+ Otro / Agregar nuevo puesto...</option>`;
+            select.innerHTML = optionsHtml;
+
+            if (selectedValue) {
+                select.value = selectedValue;
+            }
+            toggleCustomPositionField();
+        }
+
+        // Guardar manualmente un nuevo puesto desde el botón "Guardar en la lista"
+        function saveCustomPositionManually() {
+            const customInput = document.getElementById('pue_nombre_nuevo');
+            const value = customInput.value.trim();
+            if (!value) {
+                showFieldError(customInput, 'Ingrese el nombre del nuevo puesto antes de guardar.');
+                customInput.focus();
+                return;
+            }
+            const added = persistCustomPosition(value);
+            renderPositionsSelect(value);
+            clearFieldError(document.getElementById('pue_nombre'));
+            if (added) {
+                showToast(`Puesto "${value}" guardado en la lista.`, 'success');
+            } else {
+                showToast(`El puesto "${value}" ya existía y fue seleccionado.`, 'info');
+            }
+        }
+
+        // Generar código REQ-2026-XXXX y fecha actual
+        function initMetadata() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            currentCode = `REQ-${year}-${randomNum}`;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDate = now.toLocaleDateString('es-PE', options);
+            currentDate = currentDate.charAt(0).toUpperCase() + currentDate.slice(1);
+
+            document.getElementById('req-code-display').textContent = currentCode;
+            document.getElementById('req-date-display').innerHTML = `<i data-lucide="calendar" class="w-4 h-4 text-electric-500"></i><span>${currentDate}</span>`;
+            lucide.createIcons();
+        }
+
+        // Mostrar notificaciones Toast personalizadas (sin usar alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-navy-900 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-800',
+                info: 'bg-electric-600 text-white border-electric-800'
+            };
+            const icons = {
+                success: 'check-circle',
+                error: 'alert-circle',
+                info: 'info'
+            };
+
+            toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border-l-4 text-sm font-medium fade-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i data-lucide="${icons[type] || icons.info}" class="w-4 h-4 flex-shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Lógica condicional: mostrar/ocultar campos de Reemplazo
+        function toggleReplacementFields() {
+            const typeSelect = document.getElementById('pue_modalidad_incorporacion');
+            const container = document.getElementById('replacement-fields');
+            const repName = document.getElementById('pue_reemplazo_nombre');
+            const repReason = document.getElementById('pue_reemplazo_motivo');
+
+            if (typeSelect && typeSelect.value === 'Reemplazo') {
+                container.classList.remove('hidden');
+                repName.required = true;
+                repReason.required = true;
+            } else {
+                container.classList.add('hidden');
+                repName.required = false;
+                repReason.required = false;
+                repName.value = '';
+                repReason.value = '';
+                clearFieldError(repName);
+                clearFieldError(repReason);
+            }
+        }
+
+        // Validación en tiempo real
+        function setupRealtimeValidation() {
+            const form = document.getElementById('personnel-form');
+            const fields = form.querySelectorAll('input, select, textarea');
+            fields.forEach(field => {
+                field.addEventListener('blur', () => validateField(field));
+                field.addEventListener('input', () => {
+                    if (field.classList.contains('border-rose-500')) {
+                        validateField(field);
+                    }
+                });
+                field.addEventListener('change', () => {
+                    if (field.classList.contains('border-rose-500')) {
+                        validateField(field);
+                    }
+                });
+            });
+
+            form.addEventListener('submit', handleFormSubmit);
+        }
+
+        function validateField(field) {
+            if (!field.required && field.type !== 'email') {
+                clearFieldError(field);
+                return true;
+            }
+
+            let isValid = true;
+            let message = 'Este campo es obligatorio.';
+
+            if (!field.value.trim()) {
+                isValid = false;
+            } else if (field.type === 'email') {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(field.value.trim())) {
+                    isValid = false;
+                    message = 'Ingrese un correo electrónico válido.';
+                }
+            } else if (field.type === 'number') {
+                const num = parseInt(field.value, 10);
+                if (isNaN(num) || num < 1) {
+                    isValid = false;
+                    message = 'El número de vacantes debe ser al menos 1.';
+                }
+            }
+
+            if (!isValid) {
+                showFieldError(field, message);
+            } else {
+                clearFieldError(field);
+            }
+            return isValid;
+        }
+
+        function showFieldError(field, message) {
+            field.classList.remove('border-slate-300', 'border-amber-300');
+            field.classList.add('border-rose-500', 'ring-1', 'ring-rose-500/20');
+            const wrapper = field.closest('div');
+            const errorEl = wrapper ? wrapper.querySelector('.error-msg') : null;
+            if (errorEl) {
+                errorEl.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i><span>${message}</span>`;
+                errorEl.classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function clearFieldError(field) {
+            field.classList.remove('border-rose-500', 'ring-1', 'ring-rose-500/20');
+            if (field.id.startsWith('pue_reemplazo')) {
+                field.classList.add('border-amber-300');
+            } else {
+                field.classList.add('border-slate-300');
+            }
+            const wrapper = field.closest('div');
+            const errorEl = wrapper ? wrapper.querySelector('.error-msg') : null;
+            if (errorEl) {
+                errorEl.classList.add('hidden');
+                errorEl.textContent = '';
+            }
+        }
+
+        // Manejo del registro del formulario
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const fields = form.querySelectorAll('input, select, textarea');
+            let firstInvalid = null;
+            let allValid = true;
+
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    allValid = false;
+                    if (!firstInvalid) firstInvalid = field;
+                }
+            });
+
+            if (!allValid) {
+                showToast('Por favor, complete correctamente los campos obligatorios.', 'error');
+                if (firstInvalid) {
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalid.focus();
+                }
+                return;
+            }
+
+            // Validar archivo PDF del perfil de puesto
+            if (!attachedPdfFile) {
+                const errorEl = document.getElementById('pdf-error-msg');
+                errorEl.innerHTML = '<i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i><span>Debe adjuntar el perfil de puesto en formato PDF.</span>';
+                errorEl.classList.remove('hidden');
+                lucide.createIcons();
+                document.getElementById('profile-pdf-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('Debe adjuntar el perfil de puesto en formato PDF.', 'error');
+                return;
+            }
+
+            // Recopilar datos
+            const selectedPosition = document.getElementById('pue_nombre').value;
+            const isNewPos = isNewPositionSelected();
+            let finalPositionName = selectedPosition;
+            if (selectedPosition === ADD_NEW_POSITION_VALUE) {
+                finalPositionName = document.getElementById('pue_nombre_nuevo').value.trim();
+                const wasAdded = persistCustomPosition(finalPositionName);
+                renderPositionsSelect(finalPositionName);
+                if (wasAdded) {
+                    showToast(`Nuevo puesto "${finalPositionName}" agregado a la lista.`, 'info');
+                }
+            }
+
+            const requestObj = {
+                codigo: currentCode,
+                fecha: currentDate,
+                timestamp: new Date().toISOString(),
+                estado: 'Pendiente de Revisión',
+                solicitante: {
+                    nombre: document.getElementById('sol_nombre').value.trim(),
+                    cargo: document.getElementById('sol_cargo').value.trim(),
+                    area: document.getElementById('sol_area').value,
+                    correo: document.getElementById('sol_correo').value.trim(),
+                    telefono: document.getElementById('sol_telefono').value.trim(),
+                    jefe: document.getElementById('sol_jefe').value.trim()
+                },
+                puesto: {
+                    nombre: finalPositionName,
+                    esNuevo: isNewPos,
+                    tipoVacante: document.getElementById('pue_tipo_vacante').value,
+                    sede: document.getElementById('pue_sede').value.trim(),
+                    modalidadIncorporacion: document.getElementById('pue_modalidad_incorporacion').value,
+                    reemplazoNombre: document.getElementById('pue_reemplazo_nombre').value.trim(),
+                    reemplazoMotivo: document.getElementById('pue_reemplazo_motivo').value,
+                    cantidad: document.getElementById('pue_cantidad').value,
+                    fechaIngreso: document.getElementById('pue_fecha_ingreso').value,
+                    contrato: document.getElementById('pue_contrato').value,
+                    modalidad: document.getElementById('pue_modalidad').value,
+                    horario: document.getElementById('pue_horario').value.trim(),
+                    salario: document.getElementById('pue_salario').value.trim()
+                },
+                perfil: {
+                    tipoPerfil: isNewPos ? 'Nuevo Perfil de Puesto' : 'Perfil de Puesto Existente',
+                    archivoPdf: attachedPdfFile.name,
+                    tamanoPdf: formatFileSize(attachedPdfFile.size)
+                },
+                justificacion: {
+                    motivo: document.getElementById('jus_motivo').value.trim(),
+                    prioridad: document.getElementById('jus_prioridad').value,
+                    comentarios: document.getElementById('jus_comentarios').value.trim() || 'Ninguno'
+                },
+                firmas: {
+                    solicitante: getSignatureDataUrl('solicitante'),
+                    rrhh: getSignatureDataUrl('rrhh')
+                }
+            };
+
+            lastSubmittedRequest = requestObj;
+            if (attachedPdfFile) {
+                pdfBlobUrlsByCode.set(requestObj.codigo, URL.createObjectURL(attachedPdfFile));
+            }
+            isFormDirty = false;
+            openSummaryModal(requestObj);
+            showToast(`Solicitud ${requestObj.codigo} registrada exitosamente.`, 'success');
+        }
+
+        // Renderizar modal de resumen con Cabecera de Documento Controlado y Sección 5 Firmas
+        function openSummaryModal(req) {
+            lastSubmittedRequest = req;
+            const area = document.getElementById('printable-area');
+            const badgeColor = getPriorityBadgeClasses(req.justificacion.prioridad);
+            const sigSol = req.firmas && req.firmas.solicitante ? req.firmas.solicitante : '';
+            const sigRrhh = req.firmas && req.firmas.rrhh ? req.firmas.rrhh : '';
+
+            area.innerHTML = `
+                <!-- Cabecera de Documento Controlado -->
+                <div class="w-full bg-white print-avoid-break">
+                    <table class="w-full border-collapse border border-black text-black" style="table-layout: fixed; font-family: Arial, 'Inter', sans-serif;">
+                        <tr>
+                            <!-- Logo LUMAT -->
+                            <td rowspan="4" class="w-[22%] border border-black p-2 text-center align-middle bg-white">
+                                <svg viewBox="0 0 180 110" class="mx-auto w-28 sm:w-32 h-auto" xmlns="http://www.w3.org/2000/svg" aria-label="LUMAT">
+                                    <path d="M98,10 A38,38 0 0,1 132,68 L112,68 L112,52 L98,42 Z" fill="#fbbc05"/>
+                                    <path d="M52,16 L84,4 L84,56 L100,45 L118,58 L118,74 L52,74 Z" fill="#009ee3"/>
+                                    <path d="M78,10 L96,17 L96,50 L78,62 Z" fill="#ffffff"/>
+                                    <g fill="#000000" font-family="Arial Black, Arial, sans-serif" font-weight="900">
+                                        <text x="12" y="104" font-size="38" letter-spacing="1">LUM</text>
+                                        <path d="M107,104 L120,76 L128,76 L141,104 L133,104 L124,84 L115,104 Z" fill="#000000"/>
+                                        <text x="142" y="104" font-size="38">T</text>
+                                    </g>
+                                </svg>
+                            </td>
+                            <!-- Título central -->
+                            <td rowspan="4" class="w-[51%] border border-black p-3 text-center align-middle bg-white">
+                                <span class="font-bold text-black text-base sm:text-xl tracking-tight">REQUERIMIENTO DE PERSONAL</span>
+                            </td>
+                            <!-- Fila 1: Página -->
+                            <td class="w-[27%] border border-black px-2 py-0.5 text-left text-[11px] sm:text-xs text-black bg-white leading-snug">
+                                Página 1 de 1
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-black px-2 py-0.5 text-left text-[11px] sm:text-xs text-black bg-white leading-snug">
+                                Versión: 0
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-black px-2 py-0.5 text-left text-[11px] sm:text-xs text-black bg-white leading-snug">
+                                GRC-PR-001_F44
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-black px-2 py-0.5 text-left text-[11px] sm:text-xs font-bold text-black leading-snug" style="background-color: #dbeeff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+                                DOCUMENTO CONTROLADO
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Metadatos de la solicitud -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeColor}">Prioridad: ${escapeHtml(req.justificacion.prioridad)}</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200">${escapeHtml(req.puesto.tipoVacante)}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-mono font-bold text-sm text-navy-900">${escapeHtml(req.codigo)}</span>
+                        <span class="text-slate-400 mx-1">•</span>
+                        <span class="text-xs text-slate-600">${escapeHtml(req.fecha)}</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-avoid-break">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider mb-2.5 border-b border-slate-200 pb-1">1. Datos del Solicitante</h4>
+                        <dl class="space-y-1.5 text-xs">
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Nombre:</dt><dd class="font-medium text-right">${escapeHtml(req.solicitante.nombre)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Cargo:</dt><dd class="font-medium text-right">${escapeHtml(req.solicitante.cargo)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Área:</dt><dd class="font-medium text-right">${escapeHtml(req.solicitante.area)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Correo:</dt><dd class="font-medium text-right">${escapeHtml(req.solicitante.correo)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Tel/Anexo:</dt><dd class="font-medium text-right">${escapeHtml(req.solicitante.telefono)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Jefe Inmediato:</dt><dd class="font-medium text-right">${escapeHtml(req.solicitante.jefe)}</dd></div>
+                        </dl>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider mb-2.5 border-b border-slate-200 pb-1">2. Datos del Puesto</h4>
+                        <dl class="space-y-1.5 text-xs">
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Puesto:</dt><dd class="font-bold text-navy-950 text-right">${escapeHtml(req.puesto.nombre)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Tipo de vacante:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.tipoVacante)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Área / Sede / Proyecto / Servicio:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.sede)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Incorporación:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.modalidadIncorporacion || 'No especificada')}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Vacantes:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.cantidad)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Ingreso tentativo:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.fechaIngreso)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Contrato:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.contrato)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Modalidad:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.modalidad)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Horario:</dt><dd class="font-medium text-right">${escapeHtml(req.puesto.horario)}</dd></div>
+                            <div class="flex justify-between gap-2"><dt class="text-slate-500">Rango Salarial:</dt><dd class="font-semibold text-emerald-700 text-right">S/. ${escapeHtml(req.puesto.salario)}</dd></div>
+                            ${req.puesto.modalidadIncorporacion === 'Reemplazo' || req.puesto.tipoVacante === 'Reemplazo' ? `
+                                <div class="pt-1 border-t border-amber-200 text-amber-800"><strong>Reemplaza a:</strong> ${escapeHtml(req.puesto.reemplazoNombre)} (${escapeHtml(req.puesto.reemplazoMotivo)})</div>
+                            ` : ''}
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs print-avoid-break">
+                    <h4 class="font-bold text-navy-900 uppercase tracking-wider border-b border-slate-200 pb-1">3. Perfil y Requisitos (Documento PDF)</h4>
+                    <p><strong>Tipo de perfil:</strong> ${escapeHtml(req.perfil.tipoPerfil || 'Perfil de Puesto')}</p>
+                    <p class="flex flex-wrap items-center gap-1.5">
+                        <strong>Archivo adjunto:</strong>
+                        ${pdfBlobUrlsByCode.has(req.codigo)
+                            ? `<a href="${pdfBlobUrlsByCode.get(req.codigo)}" download="${escapeHtml(req.perfil.archivoPdf || 'perfil_puesto.pdf')}" class="inline-flex items-center gap-1 text-electric-600 hover:text-electric-500 font-semibold underline underline-offset-2 transition-colors">
+                                <i data-lucide="download" class="w-3.5 h-3.5 no-print"></i>
+                                <span>${escapeHtml(req.perfil.archivoPdf || 'perfil_puesto.pdf')}</span>
+                               </a>`
+                            : `<span>${escapeHtml(req.perfil.archivoPdf || 'No especificado')}</span>`
+                        }${req.perfil.tamanoPdf ? ` <span class="text-slate-500">(${escapeHtml(req.perfil.tamanoPdf)})</span>` : ''}
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs print-avoid-break">
+                    <h4 class="font-bold text-navy-900 uppercase tracking-wider border-b border-slate-200 pb-1">4. Justificación y Comentarios</h4>
+                    <p class="whitespace-pre-line text-slate-700">${escapeHtml(req.justificacion.motivo)}</p>
+                    <p><strong>Comentarios adicionales:</strong> ${escapeHtml(req.justificacion.comentarios)}</p>
+                </div>
+
+                <!-- 5. Firmas digitales manuscritas -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 print-avoid-break">
+                    <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider mb-3 border-b border-slate-200 pb-1">5. Firmas</h4>
+                    <table class="w-full border-collapse text-xs">
+                        <tr>
+                            <td class="w-1/2 pr-2 align-bottom text-center">
+                                <div class="bg-white border border-slate-300 rounded-lg h-24 flex items-center justify-center overflow-hidden p-1">
+                                    ${sigSol
+                                        ? `<img src="${sigSol}" alt="Firma del Solicitante" class="max-h-20 max-w-full object-contain">`
+                                        : `<span class="text-[11px] text-slate-300 italic">Sin firma registrada</span>`
+                                    }
+                                </div>
+                                <div class="border-t border-slate-600 mt-1.5 pt-1">
+                                    <p class="font-bold text-navy-950 tracking-wide">SOLICITANTE</p>
+                                    <p class="text-[10px] text-slate-600">${escapeHtml(req.solicitante.nombre)}</p>
+                                </div>
+                            </td>
+                            <td class="w-1/2 pl-2 align-bottom text-center">
+                                <div class="bg-white border border-slate-300 rounded-lg h-24 flex items-center justify-center overflow-hidden p-1">
+                                    ${sigRrhh
+                                        ? `<img src="${sigRrhh}" alt="Firma de V°B° Recursos Humanos" class="max-h-20 max-w-full object-contain">`
+                                        : `<span class="text-[11px] text-slate-300 italic">Sin firma registrada</span>`
+                                    }
+                                </div>
+                                <div class="border-t border-slate-600 mt-1.5 pt-1">
+                                    <p class="font-bold text-navy-950 tracking-wide">V°B° RECURSOS HUMANOS</p>
+                                    <p class="text-[10px] text-slate-600">LUMAT SAC</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+
+            const modal = document.getElementById('summary-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSummaryModal() {
+            const modal = document.getElementById('summary-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function startNewRequest() {
+            closeSummaryModal();
+            resetForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            const form = document.getElementById('personnel-form');
+            form.reset();
+            removePdfFile();
+            clearSignature('solicitante');
+            clearSignature('rrhh');
+            renderPositionsSelect('');
+            toggleReplacementFields();
+            form.querySelectorAll('input, select, textarea').forEach(clearFieldError);
+            const pdfError = document.getElementById('pdf-error-msg');
+            if (pdfError) {
+                pdfError.classList.add('hidden');
+                pdfError.textContent = '';
+            }
+            const deadlineAlert = document.getElementById('priority-deadline-alert');
+            if (deadlineAlert) {
+                deadlineAlert.classList.add('hidden');
+            }
+            isFormDirty = false;
+            initMetadata();
+            showToast('Formulario listo para una nueva solicitud.', 'info');
+        }
+
+        // Descargar directamente el perfil PDF adjunto
+        function downloadAttachedProfilePdf() {
+            if (!lastSubmittedRequest) return;
+            const url = pdfBlobUrlsByCode.get(lastSubmittedRequest.codigo);
+            if (!url) {
+                showToast('No hay archivo PDF adjunto disponible para descargar.', 'error');
+                return;
+            }
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = lastSubmittedRequest.perfil.archivoPdf || 'perfil_puesto.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Descargando perfil PDF adjunto...', 'success');
+        }
+
+        // Generar texto plano para copiar o descargar en TXT
+        function buildPlainTextSummary(req) {
+            return `==================================================
+LUMAT SAC - REQUERIMIENTO DE PERSONAL (GRC-PR-001_F44)
+Versión: 0 | Página 1 de 1 | DOCUMENTO CONTROLADO
+==================================================
+Código: ${req.codigo}
+Fecha: ${req.fecha}
+Prioridad: ${req.justificacion.prioridad}
+
+1. DATOS DEL SOLICITANTE
+- Nombre: ${req.solicitante.nombre}
+- Cargo: ${req.solicitante.cargo}
+- Área: ${req.solicitante.area}
+- Correo: ${req.solicitante.correo}
+- Teléfono/Anexo: ${req.solicitante.telefono}
+- Jefe inmediato: ${req.solicitante.jefe}
+
+2. DATOS DEL PUESTO SOLICITADO
+- Puesto: ${req.puesto.nombre}
+- Tipo de vacante: ${req.puesto.tipoVacante}
+- Área / Sede / Proyecto / Servicio: ${req.puesto.sede}
+- Modalidad de incorporación: ${req.puesto.modalidadIncorporacion || 'No especificada'}
+${req.puesto.modalidadIncorporacion === 'Reemplazo' || req.puesto.tipoVacante === 'Reemplazo' ? `- Reemplaza a: ${req.puesto.reemplazoNombre}\n- Motivo reemplazo: ${req.puesto.reemplazoMotivo}\n` : ''}- N° de vacantes: ${req.puesto.cantidad}
+- Fecha tentativa de ingreso: ${req.puesto.fechaIngreso}
+- Tipo de contrato: ${req.puesto.contrato}
+- Modalidad: ${req.puesto.modalidad}
+- Horario: ${req.puesto.horario}
+- Rango salarial: S/. ${req.puesto.salario}
+
+3. PERFIL Y REQUISITOS (DOCUMENTO PDF)
+- Tipo de perfil: ${req.perfil.tipoPerfil || 'Perfil de Puesto'}
+- Archivo adjunto: ${req.perfil.archivoPdf || 'No especificado'}${req.perfil.tamanoPdf ? ` (${req.perfil.tamanoPdf})` : ''}
+
+4. JUSTIFICACIÓN Y COMENTARIOS
+- Motivo: ${req.justificacion.motivo}
+- Comentarios adicionales: ${req.justificacion.comentarios}
+
+5. FIRMAS
+- Solicitante: ${req.firmas && req.firmas.solicitante ? 'Firmado digitalmente' : 'Pendiente'}
+- V°B° Recursos Humanos: ${req.firmas && req.firmas.rrhh ? 'Firmado digitalmente' : 'Pendiente'}
+==================================================`;
+        }
+
+        // Copiar al portapapeles (compatible con iFrame usando execCommand)
+        function copySummaryToClipboard() {
+            if (!lastSubmittedRequest) return;
+            const text = buildPlainTextSummary(lastSubmittedRequest);
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Resumen copiado al portapapeles.', 'success');
+            } catch {
+                showToast('No se pudo copiar el texto.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadJSON() {
+            if (!lastSubmittedRequest) return;
+            downloadFile(
+                JSON.stringify(lastSubmittedRequest, null, 2),
+                `${lastSubmittedRequest.codigo}_LUMAT_SAC.json`,
+                'application/json'
+            );
+            showToast('Archivo JSON descargado.', 'success');
+        }
+
+        function downloadTXT() {
+            if (!lastSubmittedRequest) return;
+            downloadFile(
+                buildPlainTextSummary(lastSubmittedRequest),
+                `${lastSubmittedRequest.codigo}_LUMAT_SAC.txt`,
+                'text/plain;charset=utf-8'
+            );
+            showToast('Archivo TXT descargado.', 'success');
+        }
+
+        // Abrir el cuadro de impresión del navegador mostrando el resumen completo
+        function printSummary() {
+            if (!lastSubmittedRequest) return;
+            window.print();
+        }
+
+        // Botón "Enviar": abre Outlook con copia (CC) al correo corporativo del solicitante
+        function sendViaOutlook() {
+            if (!lastSubmittedRequest) return;
+            const req = lastSubmittedRequest;
+
+            const recipient = 'hugo.andrade@lumatconstrucciones.com';
+            const ccRecipient = req.solicitante.correo ? req.solicitante.correo.trim() : '';
+            const subject = `Requerimiento de Personal ${req.codigo} - ${req.puesto.nombre} (${req.solicitante.area})`;
+
+            const body = [
+                'Estimado Hugo,',
+                '',
+                `Por medio del presente remito la Solicitud de Requerimiento de Personal ${req.codigo} para su revisión y gestión correspondiente.`,
+                '',
+                '--- DATOS GENERALES ---',
+                `Código: ${req.codigo}`,
+                'Formato: GRC-PR-001_F44 (Versión: 0)',
+                `Fecha de emisión: ${req.fecha}`,
+                `Prioridad: ${req.justificacion.prioridad}`,
+                '',
+                '1. DATOS DEL SOLICITANTE',
+                `- Nombre: ${req.solicitante.nombre}`,
+                `- Cargo: ${req.solicitante.cargo}`,
+                `- Área: ${req.solicitante.area}`,
+                `- Correo: ${req.solicitante.correo}`,
+                `- Teléfono / Anexo: ${req.solicitante.telefono}`,
+                `- Jefe inmediato: ${req.solicitante.jefe}`,
+                '',
+                '2. DATOS DEL PUESTO SOLICITADO',
+                `- Puesto: ${req.puesto.nombre}`,
+                `- Tipo de vacante: ${req.puesto.tipoVacante}`,
+                `- Área / Sede / Proyecto / Servicio: ${req.puesto.sede}`,
+                `- Modalidad de incorporación: ${req.puesto.modalidadIncorporacion || 'No especificada'}`,
+                ...(req.puesto.modalidadIncorporacion === 'Reemplazo' || req.puesto.tipoVacante === 'Reemplazo'
+                    ? [`- Reemplaza a: ${req.puesto.reemplazoNombre} (${req.puesto.reemplazoMotivo})`]
+                    : []),
+                `- N° de vacantes: ${req.puesto.cantidad}`,
+                `- Fecha tentativa de ingreso: ${req.puesto.fechaIngreso}`,
+                `- Tipo de contrato: ${req.puesto.contrato}`,
+                `- Modalidad de trabajo: ${req.puesto.modalidad}`,
+                `- Horario: ${req.puesto.horario}`,
+                `- Rango salarial: S/. ${req.puesto.salario}`,
+                '',
+                '3. PERFIL Y REQUISITOS (PDF)',
+                `- Tipo de perfil: ${req.perfil.tipoPerfil || 'Perfil de Puesto'}`,
+                `- Archivo adjunto: ${req.perfil.archivoPdf || 'No especificado'}${req.perfil.tamanoPdf ? ` (${req.perfil.tamanoPdf})` : ''}`,
+                '',
+                '4. JUSTIFICACIÓN',
+                `- Motivo: ${req.justificacion.motivo}`,
+                `- Comentarios adicionales: ${req.justificacion.comentarios}`,
+                '',
+                '5. FIRMAS',
+                `- Solicitante: ${req.firmas && req.firmas.solicitante ? 'Firmado digitalmente' : 'Pendiente'}`,
+                `- V°B° Recursos Humanos: ${req.firmas && req.firmas.rrhh ? 'Firmado digitalmente' : 'Pendiente'}`,
+                '',
+                'Nota: Por favor, adjuntar el perfil de puesto y el Requerimiento de Personal en PDF descargados antes de enviar este correo.',
+                '',
+                'Saludos cordiales,',
+                req.solicitante.nombre,
+                req.solicitante.cargo
+            ].join('\r\n');
+
+            const ccParam = ccRecipient ? `&cc=${encodeURIComponent(ccRecipient)}` : '';
+            const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}${ccParam}&body=${encodeURIComponent(body)}`;
+
+            window.location.href = mailtoUrl;
+            showToast('Abriendo Outlook con copia al solicitante...', 'success');
+        }
+
+        function getPriorityBadgeClasses(priority) {
+            const map = {
+                'Urgente': 'bg-rose-50 text-rose-700 border-rose-200',
+                'Alta': 'bg-amber-50 text-amber-700 border-amber-200',
+                'Media': 'bg-sky-50 text-sky-700 border-sky-200',
+                'Baja': 'bg-slate-100 text-slate-600 border-slate-200'
+            };
+            return map[priority] || map['Baja'];
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
